@@ -27,7 +27,7 @@ export default function AdminSpaceEditor() {
         skinsApi.list(spaceId),
       ]);
       if (spaceRes.success) setSpace(spaceRes.data);
-      if (skinsRes.success) setSkins(skinsRes.data);
+      if (skinsRes.success) setSkins(skinsRes.data || []);
     } catch (err) {
       console.error(err);
     } finally {

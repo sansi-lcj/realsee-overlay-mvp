@@ -9,7 +9,7 @@ interface Props {
   tags: Tag[];
   skinConfig: SkinConfig;
   onClose: () => void;
-  onAction: (item: MenuItem) => void;
+  onAction: (item: { id: string; type: string; label: string }) => void;
 }
 
 export default function MenuPanel({ menu, categories, tags, skinConfig, onClose, onAction }: Props) {
@@ -114,7 +114,7 @@ export default function MenuPanel({ menu, categories, tags, skinConfig, onClose,
                 <button
                   key={tag.id}
                   className={styles.tagChip}
-                  onClick={() => onAction({ ...tag, type: 'tag', label: tag.title, id: tag.id } as MenuItem)}
+                  onClick={() => onAction({ id: tag.id, type: 'tag', label: tag.title })}
                   style={{ '--tag-color': categories.find((c) => c.id === tag.category_id)?.color || accentColor } as React.CSSProperties}
                 >
                   {tag.title}

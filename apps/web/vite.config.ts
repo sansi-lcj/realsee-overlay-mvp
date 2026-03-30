@@ -1,18 +1,12 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
-import monacoEditorPlugin from 'vite-plugin-monaco-editor';
 import { resolve } from 'path';
 
-export default defineConfig(({ command, mode }) => {
+export default defineConfig(({ command }) => {
   const isDev = command === 'serve';
 
   return {
-    plugins: [
-      react(),
-      (monacoEditorPlugin as any).default({
-        languageWorkers: ['editorWorkerService', 'css', 'html', 'json', 'typescript'],
-      }),
-    ],
+    plugins: [react()],
     resolve: {
       alias: {
         '@': resolve(__dirname, 'src'),
