@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "Cloudflare.cloudflare-workers",
+    "DuoRuoyi.vscode-fluent-ui",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode",
+    "dbaeumer.vscode-eslint",
+    "ms-vscode.vscode-typescript-next",
+    "formulahendry.auto-rename-tag",
+    "christian-kohler.path-intellisense",
+    "ms-azuretools.vscode-docker",
+    "visualstudioexptteam.vscodeintellicode"
+  ]
+}

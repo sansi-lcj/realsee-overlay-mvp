@@ -1,0 +1,38 @@
+name = "realsee-overlay-api"
+compatibility_date = "2024-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Cloudflare Pages
+pages_build_output_dir = "dist"
+
+# D1 Database
+[[d1_databases]]
+binding = "DB"
+database_name = "realsee-overlay"
+database_id = "YOUR_D1_DATABASE_ID"  # Replace after `wrangler d1 create`
+
+# R2 Bucket
+[[r2_buckets]]
+binding = "R2_BUCKET"
+bucket_name = "realsee-overlay-media"
+
+# KV Namespace (for sessions/cache)
+[[kv_namespaces]]
+binding = "KV"
+id = "YOUR_KV_NAMESPACE_ID"  # Replace after `wrangler kv:namespace create`
+
+# Environment variables
+[vars]
+APP_URL = "https://yourdomain.com"  # Replace with your domain
+
+# Secrets (set via `wrangler secret put`):
+# REALSEE_AK - Realsee Access Key
+# REALSEE_SK - Realsee Secret Key
+# JWT_SECRET - JWT signing secret
+
+# Production environment
+[env.production]
+name = "realsee-overlay-api"
+routes = [
+  { pattern = "api.yourdomain.com", zone_name = "yourdomain.com" }
+]
