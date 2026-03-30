@@ -4,7 +4,6 @@ import { spaces, visits } from '../schema';
 import { tenantAuth } from '../middleware/tenantAuth';
 
 const app = new Hono();
-app.use('*', tenantAuth);
 
 app.get('/overview', async (c) => {
   const db = c.get('db');

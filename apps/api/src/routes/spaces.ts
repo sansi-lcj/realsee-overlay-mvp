@@ -6,7 +6,6 @@ import { tenantAuth } from '../middleware/tenantAuth';
 import { checkSpaceLimit } from '../lib/tenant';
 
 const app = new Hono();
-app.use('*', tenantAuth);
 
 app.get('/', async (c) => {
   const db = c.get('db');

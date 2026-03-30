@@ -1,39 +1,45 @@
-.canvas {
-  position: absolute !important;
-  inset: 0;
-  width: 100% !important;
-  height: 100% !important;
-  z-index: 1;
-}
 .center {
+  position: fixed;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  height: 100vh;
-  gap: 16px;
+  background: #0F172A;
   color: #94A3B8;
+  gap: 16px;
+  z-index: 100;
 }
 .spinner {
-  width: 40px;
-  height: 40px;
+  width: 40px; height: 40px;
   border: 3px solid #334155;
   border-top-color: #3B82F6;
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
 @keyframes spin { to { transform: rotate(360deg); } }
-.error { color: #EF4444; font-size: 15px; }
+.errorCard {
+  background: #1E293B;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 24px 32px;
+  text-align: center;
+}
+.errorText { color: #EF4444; font-size: 15px; }
+
+/* Top bar */
 .topBar {
-  position: absolute;
+  position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.5), transparent);
+  background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+  pointer-events: none;
 }
+.topBar > * { pointer-events: auto; }
 .logo { max-height: 40px; object-fit: contain; }
 .topActions { display: flex; gap: 8px; }
 .iconBtn {
@@ -44,35 +50,43 @@
   border-radius: 8px;
   font-size: 18px;
   color: white;
+  transition: background 150ms;
 }
+.iconBtn:hover { background: rgba(0,0,0,0.8); }
+
+/* Bottom bar */
 .bottomBar {
-  position: absolute;
+  position: fixed;
   bottom: 0; left: 0; right: 0;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  background: linear-gradient(to top, rgba(0,0,0,0.5), transparent);
-  font-size: 14px;
-  color: white;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  pointer-events: none;
 }
-.brand { font-size: 12px; opacity: 0.6; }
+.spaceTitle { font-size: 14px; font-weight: 500; color: white; pointer-events: auto; }
+.brand { font-size: 12px; color: rgba(255,255,255,0.5); }
+
+/* Menu overlay */
 .menuOverlay {
   position: fixed;
   inset: 0;
   z-index: 20;
   background: rgba(0,0,0,0.6);
   backdrop-filter: blur(4px);
+  display: flex;
+  align-items: stretch;
+  justify-content: flex-end;
 }
 .menuPanel {
-  position: absolute;
-  right: 0; top: 0; bottom: 0;
-  width: 320px;
+  width: 360px;
+  max-width: 90vw;
   background: #1E293B;
   display: flex;
   flex-direction: column;
-  animation: slideIn 0.2s ease;
+  animation: slideIn 0.25s ease;
 }
 @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
 .menuHeader {
@@ -83,6 +97,60 @@
   border-bottom: 1px solid #334155;
 }
 .menuHeader h3 { font-size: 16px; font-weight: 600; color: #F8FAFC; }
-.menuHeader button { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; border-radius: 4px; color: #94A3B8; }
-.menuContent { flex: 1; padding: 16px; overflow-y: auto; }
-.menuHint { text-align: center; color: #64748B; padding: 40px 0; font-size: 14px; }
+.closeBtn {
+  width: 28px; height: 28px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 4px;
+  font-size: 14px;
+  color: #94A3B8;
+}
+.closeBtn:hover { background: #334155; color: #F8FAFC; }
+.menuContent {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.catChip {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 13px;
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid var(--cat-color, #3B82F6);
+  color: var(--cat-color, #3B82F6);
+  transition: all 150ms;
+}
+.catChip:hover { background: rgba(255,255,255,0.15); }
+.tagsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tagBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #E2E8F0;
+  text-align: left;
+  transition: background 150ms;
+}
+.tagBtn:hover { background: rgba(255,255,255,0.08); }
+.tagDot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.emptyHint {
+  text-align: center;
+  color: #64748B;
+  font-size: 14px;
+  padding: 40px 0;
+}

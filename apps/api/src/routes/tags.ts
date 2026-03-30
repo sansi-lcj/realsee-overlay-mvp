@@ -5,7 +5,6 @@ import { tags, tagCategories } from '../schema';
 import { tenantAuth } from '../middleware/tenantAuth';
 
 const app = new Hono();
-app.use('*', tenantAuth);
 
 app.get('/:skinId', async (c) => {
   const db = c.get('db');

@@ -4,6 +4,7 @@ import { cors } from 'hono/cors';
 import { logger } from 'hono/logger';
 import { drizzle } from 'drizzle-orm/d1';
 
+import tenantAuth from './middleware/tenantAuth';
 import tenantAuthRoutes from './routes/tenant';
 import tenantSpacesRoutes from './routes/spaces';
 import tenantSkinsRoutes from './routes/skins';
@@ -29,25 +30,29 @@ const app = new Hono<{ Bindings: Env }>();
 app.use('*', logger());
 app.use('*', cors({ origin: (o) => o, credentials: true }));
 
-// Attach DB
+// Attach DB to context
 app.use('*', async (c, next) => {
   c.set('db', drizzle(c.env.DB));
   await next();
 });
 
+// Health check
 app.get('/health', (c) => c.json({ status: 'ok', ts: Date.now() }));
 
-// Public routes
-app.route('/tenant', tenantAuthRoutes);
+// Global tenant auth middleware (skips public paths)
+app.use('*', tenantAuth);
 
-// Protected routes
+// Public routes
+app.route('/tenant', tenantAuthRoutes); // /register, /login, /plans
+
+// Protected API routes
 app.route('/api/spaces', tenantSpacesRoutes);
 app.route('/api/skins', tenantSkinsRoutes);
 app.route('/api/tags', tenantTagsRoutes);
 app.route('/api/menu', tenantMenuRoutes);
 app.route('/api/media', tenantMediaRoutes);
 app.route('/api/analytics', tenantAnalyticsRoutes);
-app.route('/api/tenant', tenantPublicRoutes);
+app.route('/api/tenant', tenantPublicRoutes); // /api/tenant/:slug/spaces/:id
 app.route('/api/users', tenantUsersRoutes);
 
 export default app;

@@ -3,7 +3,14 @@ import { verify } from 'hono/jwt';
 import { eq } from 'drizzle-orm';
 import { tenants } from '../schema';
 
+// Paths that don't require auth
+const PUBLIC_PATHS = ['/register', '/login', '/plans', '/me'];
+
 export async function tenantAuth(c: Context, next: Next) {
+  const path = c.req.path;
+  // Allow public paths (but /me needs auth so handled in route)
+  if (PUBLIC_PATHS.includes(path)) return next();
+
   const token = c.req.header('X-Tenant-Token');
   if (!token) return c.json({ success: false, error: 'Unauthorized' }, 401);
 
