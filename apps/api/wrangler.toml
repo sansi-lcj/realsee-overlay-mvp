@@ -3,18 +3,39 @@ compatibility_date = "2024-01-01"
 compatibility_flags = ["nodejs_compat"]
 main = "src/index.ts"
 
-[[d1_databases]]
-binding = "DB"
-database_name = "realsee-overlay"
-database_id = "YOUR_D1_DATABASE_ID"
+# Platform
+vars = { PLATFORM_DOMAIN = "yourplatform.com" }
 
+# Secrets (set via `wrangler secret put`):
+# JWT_SECRET        - JWT signing secret
+# REALSEE_AK       - Realsee Access Key
+# REALSEE_SK       - Realsee Secret Key
+# CLOUDFLARE_API_TOKEN   - Cloudflare API token (for DNS checks)
+# CLOUDFLARE_ZONE_ID     - Cloudflare zone ID (for DNS checks)
+
+# D1 Database
+[[d1_databases]]
+binding     = "DB"
+database_name = "realsee-overlay"
+database_id  = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# R2 Bucket (tenant media storage)
 [[r2_buckets]]
-binding = "R2_BUCKET"
+binding     = "R2_BUCKET"
 bucket_name = "realsee-overlay-media"
 
+# KV Namespace (sessions, cache)
 [[kv_namespaces]]
 binding = "KV"
-id = "YOUR_KV_NAMESPACE_ID"
+id      = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
 
-[vars]
-APP_URL = "https://yourdomain.com"
+# Routes (optional - uncomment for dedicated API subdomain)
+# [env.production]
+# name = "realsee-overlay-api"
+# routes = [
+#   { pattern = "api.yourplatform.com", zone_name = "yourplatform.com" }
+# ]
+
+# Custom Domain Support (Workers handle routing for all custom domains)
+# Point your wildcard CNAME to: {subdomain}.workers.dev
+# Or use Cloudflare Proxy with AAAA 100:: or CNAME to workers.dev

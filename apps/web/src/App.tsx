@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Dashboard from './pages/admin/Dashboard';
 import SpaceEditor from './pages/admin/SpaceEditor';
+import DomainSettings from './pages/admin/DomainSettings';
 import ViewerApp from './pages/viewer/ViewerApp';
 import ViewerEmbed from './pages/viewer/ViewerEmbed';
 
@@ -13,6 +14,7 @@ export default function App() {
         <Route path="/admin/spaces" element={<Dashboard />} />
         <Route path="/admin/spaces/:spaceId" element={<SpaceEditor />} />
         <Route path="/admin/settings" element={<Dashboard />} />
+        <Route path="/admin/domain" element={<DomainSettings />} />
         <Route path="/view/:tenantSlug/:spaceId" element={<ViewerApp />} />
         <Route path="/view/:tenantSlug/:spaceId/:skinId" element={<ViewerApp />} />
         <Route path="/embed/:tenantSlug/:spaceId" element={<ViewerEmbed />} />
